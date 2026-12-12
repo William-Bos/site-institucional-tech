@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Icone from '../components/Icone.astro';
+import { solucoes } from '../data/oferta';
+---
+<Base titulo="Soluções" descricao="Juntura Conecta, Portal B2B e Painel: produtos com base pronta, ajustados ao processo de cada empresa.">
+  <Abertura folha="Soluções" titulo="Base pronta, ajustada ao seu processo" lead="Três produtos que nasceram de problemas que vimos repetir em vários clientes. Você paga a implantação e uma mensalidade de uso e suporte." />
+  <div class="moldura pb-24">
+    {solucoes.map((s, i) => (
+      <section id={s.slug} class="regua grid scroll-mt-24 gap-10 py-16 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <p class="meta">{String(i + 1).padStart(2, '0')} · {s.tipo}</p>
+          <h2 class="titulo-2 mt-3" data-titulo>{s.nome}</h2>
+          <p class="lead mt-5" data-revela>{s.resumo}</p>
+          <a href="/contato" class="link-seta mt-8" data-revela>Pedir demonstração <Icone nome="ArrowRight" /></a>
+        </div>
+        <ul class="grid content-start gap-3 sm:grid-cols-2" data-revela>
+          {s.pontos.map((p, j) => (
+            <li class="rounded-xl border border-linha bg-white/50 p-5">
+              <span class="meta">{String(j + 1).padStart(2, '0')}</span>
+              <p class="mt-6">{p}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

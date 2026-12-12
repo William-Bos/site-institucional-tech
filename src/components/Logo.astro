@@ -1,0 +1,12 @@
+---
+// Marca: duas peças que se encaixam (uma junta). Desenhada em SVG, sem imagem.
+interface Props { class?: string }
+const { class: classe = '' } = Astro.props;
+---
+<span class={`inline-flex items-center gap-2.5 ${classe}`}>
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path d="M1 1h11v7H8v10h4v7H1z" fill="currentColor" />
+    <path d="M25 1H14v7h4v10h-4v7h11z" fill="#c2401a" />
+  </svg>
+  <span class="text-[1.1875rem] font-medium tracking-[-0.02em]">Juntura</span>
+</span>

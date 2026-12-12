@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { empresa } from '../data/empresa';
+const perguntas = [
+  { p: 'Vocês atendem empresas fora de Santa Catarina?', r: 'Sim. A maior parte do trabalho é remota. Para diagnóstico presencial fora de SC, combinamos o deslocamento na proposta.' },
+  { p: 'Qual o tamanho mínimo de projeto?', r: 'Projetos a partir de 4 semanas de trabalho. Para algo menor, indicamos parceiros.' },
+  { p: 'Vocês mantêm sistema feito por outra empresa?', r: 'Mantemos, depois de um diagnóstico do código e da infraestrutura. Às vezes a recomendação é reescrever uma parte, e dizemos isso antes de assinar.' },
+  { p: 'Quanto custa o diagnóstico?', r: 'Tem preço fechado, informado na primeira conversa. Se o projeto seguir com a gente, o valor é abatido.' },
+];
+---
+<Base titulo="Contato" descricao="Fale com a equipe da Juntura. Respondemos em até um dia útil.">
+  <section class="moldura grid gap-16 pt-20 pb-24 md:pt-28 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <p class="folha mb-8"><b>Contato</b></p>
+      <h1 class="titulo-1 max-w-[12ch]" data-titulo>Conte o que precisa</h1>
+      <p class="lead mt-6" data-revela>Quem responde é uma das pessoas que vai trabalhar no projeto. Retornamos em até um dia útil.</p>
+      <ul class="mt-12" data-revela>
+        <li class="regua"><a href={`mailto:${empresa.email}`} class="flex items-center gap-4 py-4"><Icone nome="Mail" class="text-tinta-3" />{empresa.email}</a></li>
+        <li class="regua"><a href={`tel:${empresa.telefone.replace(/\D/g, '')}`} class="flex items-center gap-4 py-4"><Icone nome="Phone" class="text-tinta-3" />{empresa.telefone}</a></li>
+        <li class="regua"><a href={empresa.whatsapp} class="flex items-center gap-4 py-4"><Icone nome="MessageCircle" class="text-tinta-3" />WhatsApp comercial</a></li>
+        <li class="regua flex items-start gap-4 py-4"><Icone nome="MapPin" class="mt-1 text-tinta-3" /><span>{empresa.endereco}</span></li>
+      </ul>
+    </div>
+
+    <form class="formulario rounded-2xl border border-linha bg-white/60 p-6 md:p-10" novalidate data-revela>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="campo">Nome<input name="nome" autocomplete="name" required /></label>
+        <label class="campo">Empresa<input name="empresa" autocomplete="organization" required /></label>
+        <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label class="campo">Telefone<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" /></label>
+        <label class="campo sm:col-span-2">Assunto
+          <select name="assunto" required>
+            <option value="">Escolha uma opção</option>
+            <option>Sistema sob medida</option>
+            <option>Integração de sistemas</option>
+            <option>Dados e painéis</option>
+            <option>Sustentação de sistema existente</option>
+            <option>Outro assunto</option>
+          </select>
+        </label>
+        <label class="campo sm:col-span-2">O que está acontecendo hoje
+          <textarea name="mensagem" rows="5" required placeholder="Ex.: lançamos os pedidos da loja no ERP à mão e o estoque nunca bate"></textarea>
+        </label>
+      </div>
+      <p class="erro-geral mt-5 hidden text-[.9375rem] text-revisao-escuro" role="alert">Preencha os campos marcados.</p>
+      <button class="botao botao-primario mt-8 w-full justify-center sm:w-auto" type="submit">Enviar mensagem <Icone nome="ArrowRight" /></button>
+      <p class="meta mt-4">Usamos seus dados só para responder este contato.</p>
+      <div class="enviado hidden" role="status">
+        <Icone nome="CircleCheck" class="h-7! w-7! text-revisao" />
+        <p class="titulo-3 mt-4">Mensagem recebida</p>
+        <p class="mt-2 text-tinta-2">Respondemos em até um dia útil, no e-mail informado.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="regua">
+    <div class="moldura grid gap-12 py-24 lg:grid-cols-[1fr_1.4fr]">
+      <h2 class="titulo-2" data-titulo>Antes de escrever</h2>
+      <div data-revela>
+        {perguntas.map((q) => (
+          <details class="pergunta regua">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg">{q.p}<Icone nome="Plus" class="mais text-tinta-3" /></summary>
+            <p class="max-w-xl pb-6 text-tinta-2">{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .campo { display: grid; gap: 8px; font-size: .9375rem; font-weight: 500; }
+  .campo :is(input, select, textarea) { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; border: 1px solid rgb(27 28 30 / .18); border-radius: 8px; background: var(--color-papel); padding: 12px 14px; color: var(--color-tinta); transition: border-color .2s; }
+  .campo :is(input, select) { height: 48px; padding-block: 0; }
+  .campo :is(input, select, textarea):focus { outline: none; border-color: var(--color-tinta); }
+  .campo textarea::placeholder { color: var(--color-tinta-3); }
+  .campo.invalido :is(input, select, textarea) { border-color: var(--color-revisao); }
+  .formulario.ok > :not(.enviado) { display: none; }
+  .formulario.ok .enviado { display: block; padding: 48px 0; }
+  .pergunta[open] .mais { transform: rotate(45deg); }
+  .mais { transition: transform .25s; }
+</style>
+
+<script>
+  // Demonstração: valida e confirma na tela. Em produção, enviar para um serviço de formulário ou API.
+  const form = document.querySelector<HTMLFormElement>('.formulario');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll<HTMLInputElement>('[required]').forEach((c) => {
+      const valido = c.checkValidity() && c.value.trim() !== '';
+      c.closest('.campo')?.classList.toggle('invalido', !valido);
+      if (!valido) ok = false;
+    });
+    form.querySelector('.erro-geral')?.classList.toggle('hidden', ok);
+    if (ok) form.classList.add('ok');
+  });
+</script>

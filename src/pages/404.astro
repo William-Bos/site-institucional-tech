@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+---
+<Base titulo="Página não encontrada">
+  <section class="moldura py-32">
+    <p class="folha mb-8"><b>Erro 404</b></p>
+    <h1 class="titulo-1 max-w-[14ch]">Esta folha não está no projeto</h1>
+    <p class="lead mt-6">O endereço pode ter mudado. Volte para o início ou fale com a gente.</p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="/" class="botao botao-primario">Ir para o início <Icone nome="ArrowRight" /></a>
+      <a href="/contato" class="botao botao-texto"><span>Contato</span></a>
+    </div>
+  </section>
+</Base>

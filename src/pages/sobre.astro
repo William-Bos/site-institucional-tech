@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+
+const principios = [
+  { titulo: 'Quem levanta, desenvolve', texto: 'Não temos analista de negócio separado do time técnico. A pessoa que entrevista sua equipe é a mesma que escreve o código.' },
+  { titulo: 'Preço fechado depois do diagnóstico', texto: 'Antes do diagnóstico damos uma faixa. Depois, um número. Mudança de escopo vira proposta nova, por escrito.' },
+  { titulo: 'O código é seu', texto: 'Repositório, nuvem e domínio ficam em nome do cliente desde o primeiro dia. Se quiser trocar de fornecedor, leva tudo.' },
+  { titulo: 'Erro aparece', texto: 'Toda integração que entregamos mostra quando falhou e por quê. Sistema que falha em silêncio é o pior tipo de sistema.' },
+];
+const equipe = [
+  { nome: 'Marina Kowalski', papel: 'Sócia · integrações', desde: 2014 },
+  { nome: 'Rafael Tomasi', papel: 'Sócio · sistemas sob medida', desde: 2014 },
+  { nome: 'Júlia Bastos', papel: 'Dados e painéis', desde: 2017 },
+  { nome: 'Thiago Nunes', papel: 'Sustentação e nuvem', desde: 2018 },
+  { nome: 'Aline Werner', papel: 'Desenvolvimento web', desde: 2020 },
+  { nome: 'Caio Brandt', papel: 'Desenvolvimento backend', desde: 2022 },
+];
+const historia = [
+  { ano: '2014', texto: 'Marina e Rafael saem de uma fábrica de software e abrem a Juntura numa sala no Centro.' },
+  { ano: '2017', texto: 'Primeira integração com marketplace. Vira o primeiro módulo do Juntura Conecta.' },
+  { ano: '2020', texto: 'Mudança para a Trindade, perto da UFSC, de onde vem boa parte da equipe.' },
+  { ano: '2025', texto: 'Passamos de 60 sistemas em produção e criamos a área de sustentação com prazo em contrato.' },
+];
+---
+<Base titulo="Sobre" descricao="A Juntura é uma software house de Florianópolis, fundada em 2014, com 11 pessoas. Conheça a equipe e como trabalhamos.">
+  <Abertura folha="Sobre" titulo="Uma equipe pequena, de propósito" lead="Somos 11 pessoas em Florianópolis. Pequenos o bastante para o sócio atender o telefone, grandes o bastante para manter 68 sistemas no ar." />
+
+  <section class="bg-papel-2 py-24">
+    <div class="moldura">
+      <h2 class="titulo-2 max-w-[16ch]" data-titulo>Como decidimos as coisas</h2>
+      <div class="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {principios.map((p, i) => (
+          <div class="regua pt-6" data-revela>
+            <h3 class="titulo-3 mt-3">{p.titulo}</h3>
+            <p class="mt-3 max-w-md text-tinta-2">{p.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="moldura grid gap-14 py-24 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <h2 class="titulo-2" data-titulo>Quem atende</h2>
+      <p class="mt-5 max-w-sm text-tinta-2" data-revela>Parte da equipe. Todos programam, inclusive os sócios.</p>
+    </div>
+    <ul data-revela>
+      {equipe.map((p) => (
+        <li class="regua grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 sm:grid-cols-[1fr_1fr_auto]">
+          <span class="font-medium">{p.nome}</span>
+          <span class="hidden text-tinta-2 sm:block">{p.papel}</span>
+          <span class="meta">desde {p.desde}</span>
+          <span class="col-span-2 -mt-3 text-tinta-2 sm:hidden">{p.papel}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="regua">
+    <div class="moldura py-24">
+      <h2 class="titulo-2" data-titulo>Doze anos em quatro linhas</h2>
+      <ol class="mt-14 grid gap-10 md:grid-cols-4">
+        {historia.map((h) => (
+          <li class="regua pt-5" data-revela>
+            <p class="text-[2rem] leading-none tabular-nums">{h.ano}</p>
+            <p class="mt-4 text-tinta-2">{h.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { empresa } from '../data/empresa';
+
+interface Props { titulo?: string; descricao?: string; tipo?: 'website' | 'article'; tema?: 'papel' | 'noite' }
+const { titulo, descricao = empresa.descricao, tipo = 'website', tema = 'papel' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${empresa.nome}` : `${empresa.nome} · ${empresa.slogan}`;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const og = new URL('/og.png', Astro.site);
+const organizacao = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: empresa.razao,
+  alternateName: empresa.nome,
+  url: Astro.site?.toString(),
+  logo: new URL('/favicon.svg', Astro.site).toString(),
+  email: empresa.email,
+  telephone: empresa.telefone,
+  foundingDate: String(empresa.fundacao),
+  address: { '@type': 'PostalAddress', addressLocality: 'Florianópolis', addressRegion: 'SC', addressCountry: 'BR' },
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#edefee" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
+    <slot name="head" />
+  </head>
+  <body class={tema === 'noite' ? 'noite' : ''}>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 botao botao-primario">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+    <script>import '../scripts/movimento';</script>
+  </body>
+</html>

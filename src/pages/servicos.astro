@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Icone from '../components/Icone.astro';
+import { servicos } from '../data/oferta';
+---
+<Base titulo="Serviços" descricao="Sistemas sob medida, integração de ERP com loja virtual e marketplaces, painéis de dados e sustentação em nuvem para empresas do Sul do Brasil.">
+  <Abertura folha="Serviços" titulo="Do levantamento à sustentação, com a mesma equipe" lead="Atendemos empresas de 20 a 500 funcionários que já têm sistemas, mas sentem que eles não trabalham juntos." />
+  {servicos.map((s, i) => (
+    <section id={s.slug} class="regua scroll-mt-24">
+      <div class="moldura grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <p class="meta flex items-center gap-3"><Icone nome={s.icone} class="text-tinta-2" />{String(i + 1).padStart(2, '0')}</p>
+          <h2 class="titulo-2 mt-4 max-w-[14ch]" data-titulo>{s.titulo}</h2>
+          <p class="mt-6 max-w-md text-tinta-2" data-revela>{s.resumo}</p>
+        </div>
+        <div data-revela>
+          <h3 class="meta mb-4">O que entregamos</h3>
+          <ul>
+            {s.entregas.map((e) => <li class="regua flex gap-4 py-4"><Icone nome="Check" class="mt-1 text-revisao" />{e}</li>)}
+          </ul>
+          <p class="meta mt-6">{s.stack}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

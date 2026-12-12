@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Abertura from '../../components/Abertura.astro';
+import Icone from '../../components/Icone.astro';
+import { getCollection } from 'astro:content';
+const cases = (await getCollection('cases')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo="Cases" descricao="Projetos de integração, sistemas sob medida e painéis de dados entregues pela Juntura.">
+  <Abertura folha="Cases" titulo="Projetos que já estão rodando" lead="Cada case conta o problema, o que fizemos e o que mudou na operação, com os números que o cliente acompanha." />
+  <div class="moldura pb-24">
+    {cases.map((c) => (
+      <a href={`/cases/${c.id}`} class="regua group grid gap-6 py-12 lg:grid-cols-[1fr_1.4fr_auto] lg:items-start" data-revela>
+        <div>
+          <p class="font-medium">{c.data.cliente}</p>
+          <p class="meta mt-1">{c.data.setor} · {c.data.cidade}</p>
+        </div>
+        <div>
+          <h2 class="titulo-3 md:text-[1.75rem] transition-colors group-hover:text-revisao-escuro">{c.data.titulo}</h2>
+          <p class="mt-3 text-tinta-2">{c.data.resumo}</p>
+          <p class="meta mt-5">{c.data.servico} · {c.data.prazo}</p>
+        </div>
+        <span class="hidden text-tinta-3 group-hover:text-tinta lg:block"><Icone nome="ArrowUpRight" /></span>
+      </a>
+    ))}
+  </div>
+</Base>

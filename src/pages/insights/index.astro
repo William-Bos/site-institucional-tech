@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Abertura from '../../components/Abertura.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights')).sort((a, b) => +b.data.data - +a.data.data);
+const formatar = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<Base titulo="Insights" descricao="Textos curtos da equipe da Juntura sobre integração de sistemas, projetos de software e dados.">
+  <Abertura folha="Insights" titulo="Notas de quem está no projeto" lead="Escrevemos quando aprendemos algo que vale para mais de um cliente." />
+  <div class="moldura pb-24">
+    {posts.map((p) => (
+      <a href={`/insights/${p.id}`} class="regua group grid gap-4 py-10 md:grid-cols-[220px_1fr]" data-revela>
+        <p class="meta">{formatar(p.data.data)}<br />{p.data.autor}</p>
+        <div>
+          <h2 class="titulo-3 md:text-[1.75rem] transition-colors group-hover:text-revisao-escuro">{p.data.titulo}</h2>
+          <p class="mt-3 max-w-2xl text-tinta-2">{p.data.resumo}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { navegacao } from '../data/empresa';
+const atual = Astro.url.pathname.replace(/\/$/, '');
+const ativo = (href: string) => atual === href || atual.startsWith(href + '/');
+---
+<header class="cabecalho sticky top-0 z-40">
+  <div class="moldura flex h-[68px] items-center justify-between gap-6">
+    <a href="/" aria-label="Juntura, página inicial"><Logo /></a>
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {navegacao.map((item) => (
+          <li>
+            <a href={item.href} class:list={['nav-link', { ativo: ativo(item.href) }]} aria-current={ativo(item.href) ? 'page' : undefined}>{item.rotulo}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/contato" class="botao botao-primario hidden h-10! sm:inline-flex">Falar com a equipe</a>
+      <button class="menu-botao md:hidden" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
+        <Icone nome="Menu" />
+      </button>
+    </div>
+  </div>
+  <div id="menu-movel" class="menu-movel md:hidden" hidden>
+    <ul class="moldura py-4">
+      {navegacao.map((item) => (
+        <li><a href={item.href} class="flex h-12 items-center justify-between regua text-lg">{item.rotulo}<Icone nome="ArrowRight" /></a></li>
+      ))}
+      <li class="pt-4"><a href="/contato" class="botao botao-primario w-full justify-center">Falar com a equipe</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .cabecalho { background: rgb(237 239 238 / 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  :global(.rolou) .cabecalho { border-bottom-color: var(--color-linha); }
+  .nav-link { display: inline-flex; height: 36px; align-items: center; padding: 0 12px; border-radius: 6px; color: var(--color-tinta-2); font-size: .9688rem; transition: color .2s, background-color .2s; }
+  .nav-link:hover { color: var(--color-tinta); background: var(--color-papel-2); }
+  .nav-link.ativo { color: var(--color-tinta); }
+  .nav-link.ativo::after { content: ""; width: 5px; height: 5px; margin-left: 8px; background: var(--color-revisao); }
+  .menu-botao { width: 44px; height: 44px; place-items: center; border-radius: 8px; }
+  @media (max-width: 767px) { .menu-botao { display: grid; } }
+  .menu-movel { border-top: 1px solid var(--color-linha); background: var(--color-papel); }
+</style>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.menu-botao');
+  const menu = document.getElementById('menu-movel');
+  botao?.addEventListener('click', () => {
+    const aberto = botao.getAttribute('aria-expanded') === 'true';
+    botao.setAttribute('aria-expanded', String(!aberto));
+    botao.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+    if (menu) menu.hidden = aberto;
+  });
+</script>

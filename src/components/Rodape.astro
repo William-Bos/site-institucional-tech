@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { empresa, navegacao } from '../data/empresa';
+const ano = new Date().getFullYear();
+---
+<footer class="noite">
+  <div class="moldura pt-24 pb-10">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <div>
+        <p class="folha mb-6"><b>Próximo passo</b></p>
+        <h2 class="titulo-2 max-w-[16ch]" data-titulo>Conte o que está travando a operação</h2>
+      </div>
+      <div class="md:justify-self-end">
+        <p class="lead mb-6 max-w-sm">Uma conversa de 30 minutos com quem vai tocar o projeto. Sem pré-venda.</p>
+        <a href="/contato" class="botao botao-primario">Agendar conversa <Icone nome="ArrowRight" /></a>
+      </div>
+    </div>
+
+    <div class="regua mt-20 grid gap-10 pt-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <Logo />
+        <p class="meta mt-4 max-w-xs">{empresa.endereco}</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <p class="meta mb-3">Empresa</p>
+        <ul class="space-y-2">{navegacao.map((i) => <li><a href={i.href} class="hover:text-white">{i.rotulo}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="meta mb-3">Contato</p>
+        <ul class="space-y-2">
+          <li><a href={`mailto:${empresa.email}`} class="hover:text-white">{empresa.email}</a></li>
+          <li><a href={`tel:${empresa.telefone.replace(/\D/g, '')}`} class="hover:text-white">{empresa.telefone}</a></li>
+          <li><a href={empresa.whatsapp} class="hover:text-white">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="meta mb-3">Redes</p>
+        <ul class="space-y-2">
+          <li><a href={empresa.linkedin} class="hover:text-white">LinkedIn</a></li>
+          <li><a href={empresa.github} class="hover:text-white">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="regua mt-12 flex flex-col gap-2 pt-6 sm:flex-row sm:justify-between">
+      <p class="meta">© {ano} {empresa.razao}</p>
+      <p class="meta">Site de demonstração. Empresa, clientes e números são fictícios.</p>
+    </div>
+  </div>
+</footer>

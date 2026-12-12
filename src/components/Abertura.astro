@@ -1,0 +1,10 @@
+---
+interface Props { folha: string; titulo: string; lead?: string }
+const { folha, titulo, lead } = Astro.props;
+---
+<section class="moldura pt-20 pb-16 md:pt-28">
+  <p class="folha mb-8"><b>{folha}</b></p>
+  <h1 class="titulo-1 max-w-[18ch]" data-titulo>{titulo}</h1>
+  {lead && <p class="lead mt-6" data-revela>{lead}</p>}
+  <slot />
+</section>
