@@ -52,3 +52,5 @@ Evitado de propósito: gradiente roxo/azul, brilho, texto em gradiente, emoji, g
 - Ligar o formulário a um serviço de e-mail.
 - Domínio próprio e `SITE_URL`.
 - Fotos reais da equipe e do escritório.
+
+- 15/12/2026: README virou vitrine para clientes; a parte técnica (comandos, variáveis, estrutura, deploy) foi para `docs/TECNICO.md`.
